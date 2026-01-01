@@ -1,18 +1,18 @@
 import "./globals.css";
 import BasicLayout from "./BasicLayout";
 import type { Metadata } from 'next'
- 
+
 export const metadata: Metadata = {
-  title: 'Nexus',
+     title: 'Nexus',
 }
 
 
 export default function RootLayout({
-  children,
+     children,
 }: Readonly<{
-  children: React.ReactNode;
+     children: React.ReactNode;
 }>) {
-  return (
-    <BasicLayout>{children}</BasicLayout>
-  );
+     return (
+          <BasicLayout>{children}</BasicLayout>
+     );
 }

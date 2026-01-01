@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Pencil, Save, X, Camera } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -67,13 +66,9 @@ export default function Profile() {
     }
   }, [customer, form]);
 
-  // Handle form submission
+
   const onSubmit = (data: ProfileFormValues) => {
     console.log("Form data:", data);
-    // Here you would typically make an API call to update the user profile
-    // For now, we'll just log to console and show a success message
-    
-    // Simulate API call
     setTimeout(() => {
       setIsEditing(false);
       toast.success("Profile updated successfully!");

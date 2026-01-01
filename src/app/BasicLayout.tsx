@@ -11,50 +11,50 @@ import { Footer } from '@/components/Footer/Footer';
 
 // Create the AuthInitializer as a separate client component
 function AuthInitializer({ children }: { children: React.ReactNode }) {
-  const dispatch = useDispatch();
+     const dispatch = useDispatch();
 
-  useEffect(() => {
-    // Initialize auth state from localStorage
-    dispatch(initializeAuth());
-  }, [dispatch]);
+     useEffect(() => {
+          // Initialize auth state from localStorage
+          dispatch(initializeAuth());
+     }, [dispatch]);
 
-  return <>{children}</>;
+     return <>{children}</>;
 }
 
 export default function BasicLayout({
-  children,
+     children,
 }: Readonly<{
-  children: React.ReactNode;
+     children: React.ReactNode;
 }>) {
-  const pathName = usePathname();
-  const hideNavAndFooter =
-    pathName === "/login" ||
-    pathName === "/register" ||
-    pathName.startsWith("/dashboard");
-  return (
-    <html lang="en" data-theme="light">
-      <body >
-        <Provider store={store}>
-          <PersistGate loading={null} persistor={persistor}>
-            <AuthInitializer>
-               {!hideNavAndFooter && (
-                <nav>
-                  <Navbar />
-                </nav>
-              )}
-              <main className='md:px-5 px-3'>
-                {children}
-              </main>
-              {!hideNavAndFooter && (
-                <nav>
-                  <Footer />
-                </nav>
-              )}
-              <Toaster position='top-right' />
-            </AuthInitializer>
-          </PersistGate>
-        </Provider>
-      </body>
-    </html >
-  );
+     const pathName = usePathname();
+     const hideNavAndFooter =
+          pathName === "/login" ||
+          pathName === "/register" ||
+          pathName.startsWith("/dashboard");
+     return (
+          <html lang="en" data-theme="light">
+               <body >
+                    <Provider store={store}>
+                         <PersistGate loading={null} persistor={persistor}>
+                              <AuthInitializer>
+                                   {!hideNavAndFooter && (
+                                        <nav>
+                                             <Navbar />
+                                        </nav>
+                                   )}
+                                   <main className='md:px-5 px-3'>
+                                        {children}
+                                   </main>
+                                   {!hideNavAndFooter && (
+                                        <nav>
+                                             <Footer />
+                                        </nav>
+                                   )}
+                                   <Toaster position='top-right' />
+                              </AuthInitializer>
+                         </PersistGate>
+                    </Provider>
+               </body>
+          </html >
+     );
 }
